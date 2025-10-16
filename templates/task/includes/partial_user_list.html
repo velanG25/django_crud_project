@@ -1,0 +1,31 @@
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone Number</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for task in task %}
+    <tr>
+      <td>{{ task.name }}</td>
+      <td>{{ task.email }}</td>
+      <td>{{ task.phone_number }}</td>
+      <td>
+        <button class="btn btn-sm btn-primary js-update-task" data-url="{% url 'user_update' task.pk %}">
+          Edit
+        </button>
+        <button class="btn btn-sm btn-danger js-delete-task" data-url="{% url 'user_delete' task.pk %}">
+          Delete
+        </button>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4" class="text-center">No records yet.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

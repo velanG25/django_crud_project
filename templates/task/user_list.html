@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<h1>Users</h1>
+<button class="btn btn-success mb-3 js-create-task" data-url="{% url 'user_create' %}">Create user</button>
+
+
+<div id="task-table">
+{% include 'task/includes/partial_user_list.html' %}
+</div>
+{% endblock %}
